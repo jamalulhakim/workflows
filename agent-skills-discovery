@@ -1,0 +1,33 @@
+export default {
+  async fetch(request, env, ctx) {
+    const url = new URL(request.url);
+
+    // Cari request yang menuju ke path index.json agent-skills
+    if (url.pathname === "/.well-known/agent-skills/index.json") {
+      const data = {
+        "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+        "skills": [
+          {
+            "name": "skill-name",
+            "type": "skill-md",
+            "description": "Deskripsi skill agen Anda di sini.",
+            "url": "https://isitagentready.com/.well-known/agent-skills/agent-skills/SKILL.md",
+            "digest": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ]
+      };
+
+      // Kembalikan response JSON secara instan dengan header yang benar
+      return new Response(JSON.stringify(data), {
+        headers: {
+          "content-type": "application/json;charset=UTF-8",
+          "Access-Control-Allow-Origin": "*" // Mengizinkan AI Agent membaca lintas domain
+        },
+        status: 200
+      });
+    }
+
+    // Jika request ke halaman lain, teruskan ke hosting asli Anda (Hostinger/GitHub)
+    return fetch(request);
+  },
+};
